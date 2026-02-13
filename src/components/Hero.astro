@@ -1,0 +1,60 @@
+---
+---
+
+<section class="grid-bg" style="position:relative;min-height:calc(100vh - 72px);display:flex;align-items:center;overflow:hidden;">
+  <!-- Glow -->
+  <div style="position:absolute;top:-200px;left:50%;transform:translateX(-50%);width:800px;height:600px;background:radial-gradient(ellipse,var(--accent-glow) 0%,transparent 70%);pointer-events:none;"></div>
+
+  <div class="container" style="position:relative;z-index:1;padding-top:4rem;padding-bottom:6rem;">
+    <div style="max-width:720px;">
+      <!-- Status -->
+      <div class="fade-in-up" style="display:flex;align-items:center;gap:0.5rem;margin-bottom:2rem;">
+        <span style="width:8px;height:8px;background:var(--accent);border-radius:50%;display:inline-block;animation:glow-dot 2s ease-in-out infinite;"></span>
+        <span style="font-family:var(--font-mono);font-size:0.7rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--gray-500);">Accepting new projects</span>
+      </div>
+
+      <!-- Heading -->
+      <h1 class="fade-in-up" style="margin-bottom:1.5rem;">
+        Your business deserves more than a <span class="accent-underline" style="color:var(--accent);">pretty website</span>
+      </h1>
+
+      <!-- Subheadline -->
+      <p class="fade-in-up" style="font-size:clamp(1rem,2vw,1.2rem);color:var(--gray-400);line-height:1.7;margin-bottom:2.5rem;max-width:600px;">
+        We build marketing systems, high-converting websites, and AI automations that actually bring in customers. For local businesses that want results, not excuses.
+      </p>
+
+      <!-- CTAs -->
+      <div class="fade-in-up" style="display:flex;flex-wrap:wrap;gap:1rem;margin-bottom:4rem;">
+        <a href="/contact" class="btn-primary glow-pulse">Book a free call →</a>
+        <a href="#services" class="btn-ghost">See what we do</a>
+      </div>
+
+      <!-- Terminal snippet -->
+      <div class="fade-in-up terminal-box" style="max-width:480px;">
+        <div class="terminal-header">
+          <div class="terminal-dots">
+            <span class="terminal-dot terminal-dot--red"></span>
+            <span class="terminal-dot terminal-dot--yellow"></span>
+            <span class="terminal-dot terminal-dot--green"></span>
+          </div>
+          <span class="terminal-filename">results.sh</span>
+        </div>
+        <div class="terminal-body">
+          <p><span style="color:var(--accent);">$</span> what_we_deliver</p>
+          <p style="color:var(--gray-400);margin-top:0.5rem;">→ More visibility online</p>
+          <p style="color:var(--gray-400);">→ More leads from your website</p>
+          <p style="color:var(--gray-400);">→ Less time on repetitive tasks</p>
+          <p style="margin-top:0.5rem;" class="cursor"><span style="color:var(--accent);">$</span> </p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  @keyframes glow-dot {
+    0%, 100% { box-shadow: 0 0 4px var(--accent); }
+    50% { box-shadow: 0 0 12px var(--accent); }
+  }
+</style>

@@ -1,0 +1,52 @@
+---
+const items = [
+  {
+    problem: 'Your website looks nice but generates zero leads',
+    solution: 'A sales page built to convert visitors into customers',
+  },
+  {
+    problem: "You're invisible on Google and AI search results",
+    solution: 'A marketing strategy designed to get you found',
+  },
+  {
+    problem: 'You waste hours on tasks a machine could handle',
+    solution: 'AI automations that handle the busywork for you',
+  },
+  {
+    problem: 'Agencies overpromise and underdeliver',
+    solution: 'Clear deliverables, honest timelines, real results',
+  },
+];
+---
+
+<section id="why-us" class="section">
+  <div class="container">
+    <div class="fade-in-up" style="margin-bottom:3rem;">
+      <p class="section-label">// Why us</p>
+      <h2>Sound familiar?</h2>
+    </div>
+
+    <div class="stagger-children" style="display:flex;flex-direction:column;gap:1px;">
+      {items.map(item => (
+        <div style="display:grid;grid-template-columns:1fr;gap:1px;" class="why-row">
+          <div style="background:var(--black-light);padding:1.5rem 2rem;display:flex;align-items:flex-start;gap:1rem;">
+            <span style="color:#ff5f57;font-weight:700;font-size:1rem;flex-shrink:0;">✗</span>
+            <p style="font-size:0.9rem;color:var(--gray-400);line-height:1.6;">{item.problem}</p>
+          </div>
+          <div style="background:var(--black-lighter);padding:1.5rem 2rem;display:flex;align-items:flex-start;gap:1rem;">
+            <span style="color:var(--accent);font-weight:700;font-size:1rem;flex-shrink:0;">→</span>
+            <p style="font-size:0.9rem;color:var(--gray-300);line-height:1.6;">{item.solution}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  @media (min-width: 768px) {
+    .why-row {
+      grid-template-columns: 1fr 1fr !important;
+    }
+  }
+</style>

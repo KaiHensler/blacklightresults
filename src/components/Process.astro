@@ -1,0 +1,129 @@
+---
+const steps = [
+  {
+    number: '01',
+    title: 'Discovery call',
+    description: 'We learn about your business, your customers, and what\'s not working. 30 minutes. No pitch.',
+    command: '$ init --discovery',
+  },
+  {
+    number: '02',
+    title: 'Strategy & plan',
+    description: 'We research your market, analyze competitors, and build a clear plan with timelines and deliverables.',
+    command: '$ build --strategy',
+  },
+  {
+    number: '03',
+    title: 'Execute & launch',
+    description: 'We build, test, and launch. You get updates throughout. No surprises, no scope creep.',
+    command: '$ deploy --production',
+  },
+  {
+    number: '04',
+    title: 'Measure & improve',
+    description: 'We track results and optimize. If something isn\'t working, we fix it. Your growth is the only metric.',
+    command: '$ monitor --optimize',
+  },
+];
+---
+
+<section id="process" class="section">
+  <div class="container">
+    <div class="fade-in-up" style="margin-bottom:3rem;">
+      <p class="section-label">// Process</p>
+      <h2>Simple. Transparent. No nonsense.</h2>
+    </div>
+
+    <div class="stagger-children process-grid">
+      {steps.map(step => (
+        <div class="process-card">
+          <div class="process-top">
+            <span class="process-num">{step.number}</span>
+            <div class="process-line"></div>
+          </div>
+          <h3 class="process-title">{step.title}</h3>
+          <p class="process-desc">{step.description}</p>
+          <p class="process-cmd">
+            <span class="dollar">$</span> {step.command.replace('$ ', '')}
+          </p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .process-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  @media (min-width: 640px) {
+    .process-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .process-card {
+    padding: 2rem;
+    border: 1px solid var(--gray-900);
+    border-radius: 8px;
+    transition: border-color 0.5s;
+  }
+
+  .process-card:hover {
+    border-color: var(--gray-800);
+  }
+
+  .process-top {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .process-num {
+    font-family: var(--font-mono);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--gray-800);
+    transition: color 0.5s;
+  }
+
+  .process-card:hover .process-num {
+    color: var(--accent);
+  }
+
+  .process-line {
+    flex: 1;
+    height: 1px;
+    background: var(--gray-900);
+  }
+
+  .process-title {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+  }
+
+  .process-desc {
+    font-size: 0.85rem;
+    color: var(--gray-400);
+    line-height: 1.7;
+    margin-bottom: 1rem;
+  }
+
+  .process-cmd {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--gray-700);
+  }
+
+  .process-cmd .dollar {
+    color: var(--accent);
+    opacity: 0.5;
+  }
+</style>

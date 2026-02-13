@@ -1,0 +1,47 @@
+---
+interface Props {
+  type: 'Organization' | 'Article';
+  data: Record<string, any>;
+}
+
+const { type, data } = Astro.props;
+
+let schema: Record<string, any> = {};
+
+if (type === 'Organization') {
+  schema = {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: data.name || 'Black Light Results',
+    url: data.url || 'https://blacklightresults.com',
+    description: data.description || 'Marketing, web development, and AI automation agency for local businesses.',
+    contactPoint: {
+      '@type': 'ContactPoint',
+      email: 'hello@blacklightresults.com',
+      contactType: 'customer service',
+    },
+  };
+}
+
+if (type === 'Article') {
+  schema = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: data.title,
+    description: data.description,
+    datePublished: data.pubDate,
+    author: {
+      '@type': 'Person',
+      name: data.author || 'Black Light Results',
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'Black Light Results',
+      url: 'https://blacklightresults.com',
+    },
+    ...(data.image && { image: data.image }),
+  };
+}
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />

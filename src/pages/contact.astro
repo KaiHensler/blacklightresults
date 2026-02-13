@@ -2,6 +2,99 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<BaseLayout title="Contact | Blacklight Results">
-  <h1>Contact</h1>
+<BaseLayout title="Contact" description="Tell us about your business. We'll get back to you within 24 hours.">
+  <section class="section grid-bg" style="border-top:none;">
+    <div class="container" style="max-width:720px;">
+      <div class="fade-in-up" style="margin-bottom:3rem;">
+        <p class="section-label">// New project</p>
+        <h1 style="font-size:clamp(1.75rem,4vw,2.5rem);margin-bottom:1rem;">Tell us about your business</h1>
+        <p style="color:var(--gray-400);line-height:1.7;">Fill out the form below and we'll get back to you within 24 hours. No pressure, no sales pitch — just a real conversation.</p>
+      </div>
+
+      <div class="fade-in-up terminal-box">
+        <div class="terminal-header">
+          <div class="terminal-dots">
+            <span class="terminal-dot terminal-dot--red"></span>
+            <span class="terminal-dot terminal-dot--yellow"></span>
+            <span class="terminal-dot terminal-dot--green"></span>
+          </div>
+          <span class="terminal-filename">new_project.sh</span>
+        </div>
+        <div class="terminal-body" style="padding:2rem;">
+          <form data-netlify="true" name="contact" method="POST" style="display:flex;flex-direction:column;gap:1.5rem;">
+            <div style="display:grid;grid-template-columns:1fr;gap:1.5rem;" class="form-row">
+              <div>
+                <label class="form-label" for="name">Name *</label>
+                <input type="text" id="name" name="name" required class="form-input" placeholder="Your name" />
+              </div>
+              <div>
+                <label class="form-label" for="email">Email *</label>
+                <input type="email" id="email" name="email" required class="form-input" placeholder="you@company.com" />
+              </div>
+            </div>
+
+            <div>
+              <label class="form-label" for="business">Business name</label>
+              <input type="text" id="business" name="business" class="form-input" placeholder="Optional" />
+            </div>
+
+            <div>
+              <label class="form-label">Services you're interested in</label>
+              <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:0.25rem;">
+                {['Online Marketing', 'Web Development', 'AI Automation', 'Not sure yet'].map(service => (
+                  <label style="cursor:pointer;">
+                    <input type="checkbox" name="services" value={service} class="peer sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);" />
+                    <span style="display:inline-block;padding:0.5rem 1rem;border:1px solid var(--gray-800);border-radius:999px;font-family:var(--font-mono);font-size:0.75rem;color:var(--gray-500);transition:all 0.2s;cursor:pointer;" class="pill">{service}</span>
+                  </label>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <label class="form-label" for="budget">Budget range</label>
+              <select id="budget" name="budget" class="form-input" style="cursor:pointer;">
+                <option value="">Select a range</option>
+                <option value="under-1000">Under €1,000</option>
+                <option value="1000-3000">€1,000 – €3,000</option>
+                <option value="3000-5000">€3,000 – €5,000</option>
+                <option value="5000+">€5,000+</option>
+                <option value="not-sure">Not sure yet</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="form-label" for="message">Message *</label>
+              <textarea id="message" name="message" required rows="5" class="form-input" placeholder="What's your biggest challenge right now?" style="resize:vertical;"></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary" style="align-self:flex-start;">Send message →</button>
+            <p style="font-family:var(--font-mono);font-size:0.7rem;color:var(--gray-600);">We respond within 24 hours. Usually sooner.</p>
+          </form>
+        </div>
+      </div>
+
+      <div class="fade-in-up" style="margin-top:2rem;text-align:center;">
+        <p style="font-family:var(--font-mono);font-size:0.8rem;color:var(--gray-600);">
+          Prefer email? <a href="mailto:hello@blacklightresults.com" style="color:var(--accent);text-decoration:underline;text-underline-offset:2px;">hello@blacklightresults.com</a>
+        </p>
+      </div>
+    </div>
+  </section>
 </BaseLayout>
+
+<style>
+  input:checked + .pill {
+    border-color: var(--accent) !important;
+    color: var(--accent) !important;
+    background: var(--accent-glow) !important;
+  }
+  .pill:hover {
+    border-color: var(--gray-700) !important;
+    color: var(--gray-400) !important;
+  }
+  @media (min-width: 768px) {
+    .form-row {
+      grid-template-columns: 1fr 1fr !important;
+    }
+  }
+</style>

@@ -1,0 +1,58 @@
+---
+import { navLinks } from '../data/navigation.js';
+---
+
+<footer style="border-top:1px solid var(--gray-900);padding:4rem 0 2rem;">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr;gap:3rem;margin-bottom:3rem;" id="footer-grid">
+      <!-- Brand -->
+      <div>
+        <a href="/" style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1rem;text-decoration:none;">
+          <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" width="32" height="32" style="flex-shrink:0;">
+            <rect x="4" y="8" width="40" height="32" rx="2" fill="none" stroke="#00ffc8" stroke-width="1.5" opacity="0.5"/>
+            <line x1="4" y1="14" x2="44" y2="14" stroke="#00ffc8" stroke-width="1" opacity="0.5"/>
+            <polyline points="12,22 18,26 12,30" fill="none" stroke="#00ffc8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="22" y1="30" x2="30" y2="30" stroke="#00ffc8" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span style="font-family:var(--font-mono);font-weight:600;font-size:0.9rem;letter-spacing:0.05em;color:var(--white);">black_light_results</span>
+        </a>
+        <p style="font-size:0.875rem;color:var(--gray-500);max-width:280px;line-height:1.6;">Marketing, web development, and AI automation for local businesses that want results.</p>
+      </div>
+
+      <!-- Navigation -->
+      <div>
+        <p style="font-family:var(--font-mono);font-size:0.7rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--gray-600);margin-bottom:1rem;">Navigation</p>
+        <nav style="display:flex;flex-direction:column;gap:0.75rem;">
+          {navLinks.map(link => (
+            <a href={link.href} style="font-family:var(--font-mono);font-size:0.8rem;color:var(--gray-400);transition:color 0.2s;" onmouseover="this.style.color='var(--white)'" onmouseout="this.style.color='var(--gray-400)'">{link.label}</a>
+          ))}
+        </nav>
+      </div>
+
+      <!-- CTA -->
+      <div>
+        <p style="font-family:var(--font-mono);font-size:0.7rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--gray-600);margin-bottom:1rem;">Ready to start?</p>
+        <a href="/contact" class="btn-primary" style="font-size:0.75rem;padding:0.7rem 1.5rem;margin-bottom:1rem;display:inline-flex;">Book a free call →</a>
+        <p style="font-size:0.75rem;color:var(--gray-600);margin-top:0.75rem;">
+          <a href="mailto:hello@blacklightresults.com" style="color:var(--gray-500);transition:color 0.2s;" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--gray-500)'">hello@blacklightresults.com</a>
+        </p>
+      </div>
+    </div>
+
+    <div style="border-top:1px solid var(--gray-900);padding-top:1.5rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;">
+      <p style="font-family:var(--font-mono);font-size:0.7rem;color:var(--gray-700);">© {new Date().getFullYear()} Black Light Results. All rights reserved.</p>
+      <div style="display:flex;gap:1.5rem;">
+        <a href="/privacy" style="font-family:var(--font-mono);font-size:0.7rem;color:var(--gray-700);transition:color 0.2s;" onmouseover="this.style.color='var(--gray-500)'" onmouseout="this.style.color='var(--gray-700)'">Privacy</a>
+        <a href="/imprint" style="font-family:var(--font-mono);font-size:0.7rem;color:var(--gray-700);transition:color 0.2s;" onmouseover="this.style.color='var(--gray-500)'" onmouseout="this.style.color='var(--gray-700)'">Imprint</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  @media (min-width: 768px) {
+    #footer-grid {
+      grid-template-columns: 1.5fr 1fr 1fr !important;
+    }
+  }
+</style>

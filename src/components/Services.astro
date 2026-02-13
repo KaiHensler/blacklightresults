@@ -1,0 +1,44 @@
+---
+import { services } from '../data/services.js';
+---
+
+<section id="services" class="section">
+  <div class="container">
+    <div class="fade-in-up" style="margin-bottom:3rem;">
+      <p class="section-label">// Services</p>
+      <h2>Three ways we grow your business</h2>
+    </div>
+
+    <div class="stagger-children" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.5rem;">
+      {services.map(service => (
+        <div class="terminal-box" style="display:flex;flex-direction:column;">
+          <div class="terminal-header">
+            <div class="terminal-dots">
+              <span class="terminal-dot terminal-dot--red"></span>
+              <span class="terminal-dot terminal-dot--yellow"></span>
+              <span class="terminal-dot terminal-dot--green"></span>
+            </div>
+            <span class="terminal-filename">{service.id}.config</span>
+          </div>
+          <div class="terminal-body" style="flex:1;display:flex;flex-direction:column;">
+            <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1rem;">
+              <span style="font-size:1.25rem;">{service.icon}</span>
+              <span style="font-family:var(--font-mono);font-size:0.7rem;color:var(--gray-600);">{service.number}</span>
+            </div>
+            <h3 style="margin-bottom:0.25rem;">{service.title}</h3>
+            <p style="font-family:var(--font-mono);font-size:0.8rem;color:var(--accent);margin-bottom:1rem;">{service.tagline}</p>
+            <p style="font-size:0.875rem;color:var(--gray-400);line-height:1.7;margin-bottom:1.25rem;">{service.description}</p>
+            <ul style="list-style:none;margin-bottom:auto;padding-bottom:1.5rem;">
+              {service.features.map(f => (
+                <li style="font-size:0.85rem;color:var(--gray-400);margin-bottom:0.4rem;">
+                  <span style="color:var(--accent);margin-right:0.5rem;">▸</span>{f}
+                </li>
+              ))}
+            </ul>
+            <p style="font-family:var(--font-mono);font-size:0.75rem;color:var(--gray-700);border-top:1px solid var(--gray-800);padding-top:1rem;">{service.command}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

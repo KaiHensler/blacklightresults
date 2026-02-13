@@ -2,24 +2,71 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
-const posts = (await getCollection('blog')).sort(
-  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
-);
+const posts = (await getCollection('blog'))
+  .filter(post => !post.data.draft)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 ---
 
-<BaseLayout title="Blog | Blacklight Results">
-  <h1>Blog</h1>
-  <ul>
-    {posts.map((post) => (
-      <li>
-        <a href={`/blog/${post.id}`}>
-          <h2>{post.data.title}</h2>
-          <time datetime={post.data.date.toISOString()}>
-            {post.data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
-          </time>
-          <p>{post.data.description}</p>
-        </a>
-      </li>
-    ))}
-  </ul>
+<BaseLayout title="Blog" description="Insights and ideas on marketing, web development, and AI automation for local businesses.">
+  <section class="section" style="border-top:none;">
+    <div class="container">
+      <div class="fade-in-up" style="margin-bottom:3rem;">
+        <p class="section-label">// Blog</p>
+        <h1 style="font-size:clamp(1.75rem,4vw,2.5rem);margin-bottom:1rem;">Insights & ideas</h1>
+        <p style="color:var(--gray-400);max-width:520px;line-height:1.7;">Practical advice on marketing, websites, and automation — written for business owners, not developers.</p>
+      </div>
+
+      {posts.length > 0 ? (
+        <div class="stagger-children" style="display:flex;flex-direction:column;gap:1px;">
+          {posts.map(post => (
+            <a href={`/blog/${post.id}`} class="blog-card" style="display:block;padding:2rem;background:var(--black-lighter);border:1px solid var(--gray-800);border-radius:8px;transition:border-color 0.3s;margin-bottom:1rem;">
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:1rem;margin-bottom:0.75rem;">
+                <time datetime={post.data.pubDate.toISOString()} style="font-family:var(--font-mono);font-size:0.7rem;color:var(--gray-600);">
+                  {post.data.pubDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+                </time>
+                {post.data.tags.length > 0 && (
+                  <div style="display:flex;gap:0.5rem;">
+                    {post.data.tags.map(tag => (
+                      <span style="font-family:var(--font-mono);font-size:0.65rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--gray-600);background:var(--gray-900);padding:0.2rem 0.5rem;border-radius:3px;">{tag}</span>
+                    ))}
+                  </div>
+                )}
+              </div>
+              <h2 class="blog-title" style="font-size:1.25rem;margin-bottom:0.5rem;transition:color 0.2s;">{post.data.title}</h2>
+              <p style="font-size:0.875rem;color:var(--gray-400);line-height:1.6;margin-bottom:0.75rem;">{post.data.description}</p>
+              <span class="read-link" style="font-family:var(--font-mono);font-size:0.75rem;color:var(--accent);opacity:0;transition:opacity 0.2s;">Read article →</span>
+            </a>
+          ))}
+        </div>
+      ) : (
+        <div class="fade-in-up terminal-box" style="max-width:480px;">
+          <div class="terminal-header">
+            <div class="terminal-dots">
+              <span class="terminal-dot terminal-dot--red"></span>
+              <span class="terminal-dot terminal-dot--yellow"></span>
+              <span class="terminal-dot terminal-dot--green"></span>
+            </div>
+            <span class="terminal-filename">blog.sh</span>
+          </div>
+          <div class="terminal-body">
+            <p><span style="color:var(--accent);">$</span> ls ./posts</p>
+            <p style="color:var(--gray-500);margin-top:0.5rem;">No posts yet. Check back soon.</p>
+            <p style="margin-top:0.5rem;" class="cursor"><span style="color:var(--accent);">$</span> </p>
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
 </BaseLayout>
+
+<style>
+  .blog-card:hover {
+    border-color: var(--gray-700) !important;
+  }
+  .blog-card:hover .blog-title {
+    color: var(--accent) !important;
+  }
+  .blog-card:hover .read-link {
+    opacity: 1 !important;
+  }
+</style>

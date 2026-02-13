@@ -1,10 +1,11 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import SchemaOrg from '../../components/SchemaOrg.astro';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog');
-  return posts.map((post) => ({
+  return posts.map(post => ({
     params: { slug: post.id },
     props: { post },
   }));
@@ -12,14 +13,64 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content } = await render(post);
+const formattedDate = post.data.pubDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 ---
 
-<BaseLayout title={`${post.data.title} | Blacklight Results`}>
-  <article>
-    <h1>{post.data.title}</h1>
-    <time datetime={post.data.date.toISOString()}>
-      {post.data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
-    </time>
-    <Content />
-  </article>
+<BaseLayout title={post.data.title} description={post.data.description} article={true} publishDate={post.data.pubDate.toISOString()}>
+  <SchemaOrg type="Article" data={{
+    title: post.data.title,
+    description: post.data.description,
+    pubDate: post.data.pubDate.toISOString(),
+    author: post.data.author,
+    image: post.data.image,
+  }} />
+
+  <section class="section" style="border-top:none;">
+    <div class="container" style="max-width:760px;">
+      <!-- Back link -->
+      <a href="/blog" class="fade-in-up" style="display:inline-flex;align-items:center;gap:0.5rem;font-family:var(--font-mono);font-size:0.75rem;color:var(--gray-500);margin-bottom:2rem;transition:color 0.2s;" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--gray-500)'">← Back to blog</a>
+
+      <!-- Header -->
+      <header class="fade-in-up" style="margin-bottom:2.5rem;">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:1rem;margin-bottom:1rem;">
+          <time datetime={post.data.pubDate.toISOString()} style="font-family:var(--font-mono);font-size:0.75rem;color:var(--gray-600);">{formattedDate}</time>
+          <span style="font-family:var(--font-mono);font-size:0.75rem;color:var(--gray-700);">·</span>
+          <span style="font-family:var(--font-mono);font-size:0.75rem;color:var(--gray-600);">{post.data.author}</span>
+        </div>
+        <h1 style="font-size:clamp(1.75rem,4vw,2.5rem);margin-bottom:1rem;">{post.data.title}</h1>
+        <p style="font-size:1.05rem;color:var(--gray-400);line-height:1.7;">{post.data.description}</p>
+        {post.data.tags.length > 0 && (
+          <div style="display:flex;gap:0.5rem;margin-top:1rem;">
+            {post.data.tags.map(tag => (
+              <span style="font-family:var(--font-mono);font-size:0.65rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--gray-600);background:var(--gray-900);padding:0.2rem 0.5rem;border-radius:3px;">{tag}</span>
+            ))}
+          </div>
+        )}
+      </header>
+
+      <hr style="border:none;border-top:1px solid var(--gray-800);margin-bottom:2.5rem;" />
+
+      <!-- Content -->
+      <div class="prose fade-in-up">
+        <Content />
+      </div>
+
+      <!-- Post footer CTA -->
+      <div class="fade-in-up terminal-box" style="margin-top:4rem;">
+        <div class="terminal-header">
+          <div class="terminal-dots">
+            <span class="terminal-dot terminal-dot--red"></span>
+            <span class="terminal-dot terminal-dot--yellow"></span>
+            <span class="terminal-dot terminal-dot--green"></span>
+          </div>
+          <span class="terminal-filename">next_step.sh</span>
+        </div>
+        <div class="terminal-body" style="text-align:center;padding:2rem;">
+          <p style="color:var(--white);font-family:var(--font-display);font-size:1.15rem;font-weight:600;margin-bottom:0.5rem;">Want to put this into action?</p>
+          <p style="color:var(--gray-400);font-family:var(--font-body);font-size:0.875rem;margin-bottom:1.5rem;">Let's talk about how we can apply this to your business.</p>
+          <a href="/contact" class="btn-primary">Book a free call →</a>
+        </div>
+      </div>
+    </div>
+  </section>
 </BaseLayout>

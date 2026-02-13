@@ -1,0 +1,47 @@
+export const services = [
+  {
+    id: 'marketing',
+    number: '01',
+    title: 'Online Marketing',
+    tagline: 'Get found. Get chosen.',
+    description: 'We research your market, position your brand, and create content that ranks — so the right customers find you before they find your competitors.',
+    features: [
+      'Market research & positioning',
+      'Copywriting that converts',
+      'SEO & AI search optimization',
+      'Content strategy',
+    ],
+    command: '$ run marketing --target "local-customers"',
+    icon: '◎',
+  },
+  {
+    id: 'webdev',
+    number: '02',
+    title: 'Web Development',
+    tagline: 'Pages that sell. Not just look good.',
+    description: 'Every page is built to convert visitors into leads. Mobile-first, fast-loading, and designed around what actually makes people take action.',
+    features: [
+      'Conversion-optimized design',
+      'AI-accelerated development',
+      'Mobile-first & lightning fast',
+      'Built-in lead generation',
+    ],
+    command: '$ deploy site --optimize "conversions"',
+    icon: '⟐',
+  },
+  {
+    id: 'automation',
+    number: '03',
+    title: 'AI Automation',
+    tagline: 'Stop doing what a machine can do better.',
+    description: 'We build custom automations that handle the repetitive work — follow-ups, reports, scheduling — so you can focus on running your business.',
+    features: [
+      'Custom workflow automation',
+      'Automated lead follow-up',
+      'Reports & task automation',
+      'Tool & platform integrations',
+    ],
+    command: '$ automate --tasks "repetitive" --save-hours',
+    icon: '⚡',
+  },
+];
