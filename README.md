@@ -1,4 +1,4 @@
-# Astro Starter Kit: Minimal
+I don't l# Astro Starter Kit: Minimal
 
 ```sh
 npm create astro@latest -- --template minimal

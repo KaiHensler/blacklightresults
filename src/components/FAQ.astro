@@ -1,0 +1,66 @@
+---
+const faqs = [
+  {
+    question: 'How long does a typical project take?',
+    answer: 'Most websites launch within 2–4 weeks. Marketing campaigns and automations can be up and running in as little as one week. We give you a clear timeline before we start.',
+  },
+  {
+    question: 'What does it cost?',
+    answer: 'It depends on the scope. A simple website starts around €1,000, full marketing packages from €2,000. We\'ll give you an honest quote after our discovery call — no surprises.',
+  },
+  {
+    question: 'Do I own everything you build?',
+    answer: 'Yes. Your code, your content, your accounts, your domain. If we part ways, you keep everything. No lock-in, no hostage situations.',
+  },
+  {
+    question: 'What if I already have a website?',
+    answer: 'We can work with what you have — optimizing for conversions and SEO — or rebuild from scratch if that makes more sense. We\'ll tell you honestly which option is worth your money.',
+  },
+  {
+    question: 'How is this different from hiring a freelancer?',
+    answer: 'You get a full team — strategy, design, development, and marketing — without managing multiple people. Plus we use AI tooling to deliver faster than traditional agencies at a fraction of the overhead.',
+  },
+  {
+    question: 'What happens after launch?',
+    answer: 'We don\'t disappear. We track performance, optimize what\'s working, and fix what isn\'t. You can also book ongoing support if you need it.',
+  },
+];
+---
+
+<section id="faq" class="section">
+  <div class="container" style="max-width:760px;">
+    <div class="fade-in-up" style="margin-bottom:3rem;">
+      <p class="section-label">// FAQ</p>
+      <h2>Questions we get asked a lot</h2>
+    </div>
+
+    <div class="stagger-children" style="display:flex;flex-direction:column;">
+      {faqs.map(faq => (
+        <details class="faq-item" style="border-bottom:1px solid var(--gray-900);">
+          <summary style="padding:1.5rem 0;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:1rem;list-style:none;font-family:var(--font-display);font-size:1rem;font-weight:600;color:var(--white);transition:color 0.3s;">
+            {faq.question}
+            <span class="faq-icon" style="flex-shrink:0;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:1.2rem;color:var(--gray-600);transition:color 0.3s,transform 0.3s;">+</span>
+          </summary>
+          <div style="padding:0 0 1.5rem;font-size:0.875rem;color:var(--gray-400);line-height:1.7;max-width:640px;">
+            {faq.answer}
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::marker { display: none; content: ''; }
+  .faq-item[open] .faq-icon {
+    transform: rotate(45deg);
+    color: var(--accent) !important;
+  }
+  .faq-item summary:hover {
+    color: var(--accent) !important;
+  }
+  .faq-item summary:hover .faq-icon {
+    color: var(--accent) !important;
+  }
+</style>

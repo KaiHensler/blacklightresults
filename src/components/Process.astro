@@ -55,14 +55,20 @@ const steps = [
 <style>
   .process-grid {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(4, 1fr);
     gap: 1.5rem;
     margin-top: 3rem;
   }
 
-  @media (min-width: 640px) {
+  @media (max-width: 1024px) {
     .process-grid {
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .process-grid {
+      grid-template-columns: 1fr;
     }
   }
 
@@ -116,7 +122,7 @@ const steps = [
     margin-bottom: 1rem;
   }
 
-  .process-cmd {
+.process-cmd {
     font-family: var(--font-mono);
     font-size: 0.7rem;
     color: var(--gray-700);

@@ -12,7 +12,7 @@ export const services = [
       'Content strategy',
     ],
     command: '$ run marketing --target "local-customers"',
-    icon: '◎',
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>',
   },
   {
     id: 'webdev',
@@ -27,7 +27,7 @@ export const services = [
       'Built-in lead generation',
     ],
     command: '$ deploy site --optimize "conversions"',
-    icon: '⟐',
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>',
   },
   {
     id: 'automation',
@@ -42,6 +42,6 @@ export const services = [
       'Tool & platform integrations',
     ],
     command: '$ automate --tasks "repetitive" --save-hours',
-    icon: '⚡',
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
   },
 ];

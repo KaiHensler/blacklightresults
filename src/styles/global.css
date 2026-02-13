@@ -37,6 +37,7 @@ html {
   background: var(--black);
   color: var(--white);
   -webkit-font-smoothing: antialiased;
+  scroll-padding-top: 20px;
 }
 
 body {

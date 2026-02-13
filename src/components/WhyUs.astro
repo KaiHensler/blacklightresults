@@ -1,52 +1,50 @@
 ---
-const items = [
-  {
-    problem: 'Your website looks nice but generates zero leads',
-    solution: 'A sales page built to convert visitors into customers',
-  },
-  {
-    problem: "You're invisible on Google and AI search results",
-    solution: 'A marketing strategy designed to get you found',
-  },
-  {
-    problem: 'You waste hours on tasks a machine could handle',
-    solution: 'AI automations that handle the busywork for you',
-  },
-  {
-    problem: 'Agencies overpromise and underdeliver',
-    solution: 'Clear deliverables, honest timelines, real results',
-  },
+const rows = [
+  { them: 'Vague promises and monthly reports full of vanity metrics', us: 'Clear deliverables, real timelines, and numbers that actually matter' },
+  { them: 'Locked into their platform — you leave, you lose everything', us: 'You own your code, your content, and your accounts. Period.' },
+  { them: 'Cookie-cutter templates passed off as "custom"', us: 'Every page built from scratch around what makes your business convert' },
+  { them: 'Slow timelines, endless revisions, scope creep', us: 'AI-accelerated delivery. Fast, focused, and on budget.' },
 ];
 ---
 
 <section id="why-us" class="section">
   <div class="container">
-    <div class="fade-in-up" style="margin-bottom:3rem;">
+    <div class="fade-in-up" style="margin-bottom:4rem;max-width:640px;">
       <p class="section-label">// Why us</p>
-      <h2>Sound familiar?</h2>
+      <h2 style="margin-bottom:1rem;">Most agencies sell you a website.<br/>We build you a growth engine.</h2>
     </div>
 
-    <div class="stagger-children" style="display:flex;flex-direction:column;gap:1px;">
-      {items.map(item => (
-        <div style="display:grid;grid-template-columns:1fr;gap:1px;" class="why-row">
-          <div style="background:var(--black-light);padding:1.5rem 2rem;display:flex;align-items:flex-start;gap:1rem;">
-            <span style="color:#ff5f57;font-weight:700;font-size:1rem;flex-shrink:0;">✗</span>
-            <p style="font-size:0.9rem;color:var(--gray-400);line-height:1.6;">{item.problem}</p>
+    <div class="fade-in-up" style="display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--gray-900);border-radius:8px;overflow:hidden;" id="why-table">
+      <!-- Header -->
+      <div style="padding:1rem 1.5rem;border-bottom:1px solid var(--gray-900);background:var(--black-light);">
+        <span style="font-family:var(--font-mono);font-size:0.7rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--gray-600);">Typical agency</span>
+      </div>
+      <div style="padding:1rem 1.5rem;border-bottom:1px solid var(--gray-900);border-left:1px solid var(--gray-900);background:var(--black-light);">
+        <span style="font-family:var(--font-mono);font-size:0.7rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--accent);opacity:0.7;">black_light_results</span>
+      </div>
+
+      <!-- Rows -->
+      {rows.map((row, i) => (
+        <>
+          <div style={`padding:1.25rem 1.5rem;${i < rows.length - 1 ? 'border-bottom:1px solid var(--gray-900);' : ''}`}>
+            <p style="font-size:0.85rem;color:var(--gray-500);line-height:1.6;">{row.them}</p>
           </div>
-          <div style="background:var(--black-lighter);padding:1.5rem 2rem;display:flex;align-items:flex-start;gap:1rem;">
-            <span style="color:var(--accent);font-weight:700;font-size:1rem;flex-shrink:0;">→</span>
-            <p style="font-size:0.9rem;color:var(--gray-300);line-height:1.6;">{item.solution}</p>
+          <div style={`padding:1.25rem 1.5rem;border-left:1px solid var(--gray-900);${i < rows.length - 1 ? 'border-bottom:1px solid var(--gray-900);' : ''}`}>
+            <p style="font-size:0.85rem;color:var(--gray-300);line-height:1.6;">{row.us}</p>
           </div>
-        </div>
+        </>
       ))}
     </div>
   </div>
 </section>
 
 <style>
-  @media (min-width: 768px) {
-    .why-row {
-      grid-template-columns: 1fr 1fr !important;
+  @media (max-width: 639px) {
+    #why-table {
+      grid-template-columns: 1fr !important;
+    }
+    #why-table > div {
+      border-left: none !important;
     }
   }
 </style>

@@ -94,7 +94,6 @@ npm run dev
 ```
 
 You should see:
-
 ```
 🚀 astro  v5.x.x ready in xxx ms
 
