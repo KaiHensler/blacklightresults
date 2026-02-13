@@ -43,7 +43,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
               <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:0.25rem;">
                 {['Online Marketing', 'Web Development', 'AI Automation', 'Not sure yet'].map(service => (
                   <label style="cursor:pointer;">
-                    <input type="checkbox" name="services" value={service} class="peer sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);" />
+                    <input type="checkbox" name="services" value={service} class="sr-only" />
                     <span style="display:inline-block;padding:0.5rem 1rem;border:1px solid var(--gray-800);border-radius:999px;font-family:var(--font-mono);font-size:0.75rem;color:var(--gray-500);transition:all 0.2s;cursor:pointer;" class="pill">{service}</span>
                   </label>
                 ))}
